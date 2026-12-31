@@ -25,12 +25,11 @@ const base = () => new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!.trim()).origin;
 
 export async function supabase(path: string, init: RequestInit = {}) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!.trim();
-  const auth: Record<string, string> = key.startsWith("sb_secret_") ? {} : { Authorization: `Bearer ${key}` };
-  const response = await fetch(base() + path, {
-    ...init,
-    cache: "no-store",
-    headers: { apikey: key, ...auth, ...init.headers },
-  });
+  const headers = new Headers(init.headers);
+  headers.set("apikey", key);
+  if (key.startsWith("sb_secret_")) headers.delete("Authorization");
+  else headers.set("Authorization", `Bearer ${key}`);
+  const response = await fetch(base() + path, { ...init, cache: "no-store", headers });
   if (!response.ok) throw new Error(`Supabase ${init.method ?? "GET"} ${path.split("?")[0]} failed: ${response.status} ${await response.text()}`);
   return response;
 }
