@@ -9,5 +9,10 @@
     "dev": "npm run dev --workspace=newyear-wish",
     "build": "npm run build --workspace=newyear-wish",
     "start": "npm run start --workspace=newyear-wish"
+  },
+  "dependencies": {
+    "@supabase/server": "^1.10.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0"
   }
 }
