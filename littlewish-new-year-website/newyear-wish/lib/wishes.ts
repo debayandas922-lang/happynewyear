@@ -25,7 +25,9 @@ const base = () => new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!.trim()).origin;
 
 export async function supabase(path: string, init: RequestInit = {}) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!.trim();
-  const response = await fetch(base() + path, { ...init, cache: "no-store", headers: { apikey: key, Authorization: `Bearer ${key}`, ...init.headers } });
+  // Only legacy service_role keys are JWTs; sb_secret_ keys must not be sent as a Bearer token.
+  const auth: Record<string, string> = key.startsWith("sb_secret_") ? {} : { Authorization: `Bearer ${key}` };
+  const response = await fetch(base() + path, { ...init, cache: "no-store", headers: { apikey: key, ...auth, ...init.headers } });
   if (!response.ok) throw new Error(`Supabase ${init.method ?? "GET"} ${path.split("?")[0]} failed: ${response.status} ${await response.text()}`);
   return response;
 }
