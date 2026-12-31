@@ -1,0 +1,13 @@
+{
+  "name": "littlewish-new-year-website",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "littlewish-new-year-website/newyear-wish"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=newyear-wish",
+    "build": "npm run build --workspace=newyear-wish",
+    "start": "npm run start --workspace=newyear-wish"
+  }
+}
